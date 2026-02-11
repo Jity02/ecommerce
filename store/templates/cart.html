@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="cart-wrapper">
+  <div class="cart-container">
+
+    <h2 class="cart-title">🛒 Your Shopping Cart</h2>
+
+    {% if products %}
+      <div class="cart-items">
+
+        {% for product in products %}
+          <div class="cart-item">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+            <div class="item-details">
+              <h4>{{ product.name }}</h4>
+              <p class="price">₹{{ product.price }}</p>
+            </div>
+          </div>
+        {% endfor %}
+
+      </div>
+
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Total</span>
+          <span class="total-price">₹{{ total }}</span>
+        </div>
+
+        <a href="/checkout/" class="checkout-btn">
+          Proceed to Checkout
+        </a>
+      </div>
+
+    {% else %}
+      <div class="empty-cart">
+        <h3>Your cart is empty</h3>
+        <p>Looks like you haven’t added anything yet.</p>
+        <a href="/" class="btn">Continue Shopping</a>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="checkout-wrapper">
+  <div class="checkout-card">
+
+    <h2>Secure Checkout</h2>
+    <p class="subtitle">Confirm your order</p>
+
+    <div class="order-summary">
+      <div class="row">
+        <span>Total Amount</span>
+        <span class="price">₹{{ total }}</span>
+      </div>
+    </div>
+
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="checkout-btn">
+        Place Order
+      </button>
+    </form>
+
+    <p class="note">🔒 Safe & secure checkout</p>
+
+  </div>
+</section>
+
+{% endblock %}

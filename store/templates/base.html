@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>E-Shop | Modern E-Commerce</title>
+
+  <!-- Responsive -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="/" class="logo">E-Shop</a>
+
+  <form method="get" action="/" class="search-form">
+    <input
+      type="text"
+      name="q"
+      placeholder="Search products…"
+      value="{{ request.GET.q|default:'' }}"
+    >
+  </form>
+
+  <a href="/cart/" class="cart-link">🛒 Cart</a>
+</header>
+
+<main class="page-content">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <p>© 2026 E-Shop. Built with Django.</p>
+</footer>
+
+</body>
+</html>
