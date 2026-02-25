@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+/* ===== Background ===== */
+.checkout-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #d1fae5, #e0f2fe);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== Card ===== */
+.success-card {
+  background: white;
+  padding: 50px 40px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 600px;
+  width: 90%;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  position: relative;
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* Fade Animation */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* ===== Dancing Doll ===== */
+.doll {
+  font-size: 80px;
+  margin-bottom: 20px;
+  display: inline-block;
+  animation: dance 1s infinite ease-in-out;
+}
+
+@keyframes dance {
+  0% { transform: rotate(-10deg) translateY(0); }
+  25% { transform: rotate(10deg) translateY(-10px); }
+  50% { transform: rotate(-10deg) translateY(0); }
+  75% { transform: rotate(10deg) translateY(-10px); }
+  100% { transform: rotate(-10deg) translateY(0); }
+}
+
+/* ===== Text Styling ===== */
+.success-title {
+  color: #16a34a;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin-top: 10px;
+  color: #555;
+}
+
+/* ===== Order Info ===== */
+.order-info {
+  margin-top: 25px;
+  text-align: left;
+  background: #f9fafb;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.order-info p {
+  margin: 8px 0;
+}
+
+/* ===== Buttons ===== */
+.checkout-btn,
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  margin-top: 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.checkout-btn {
+  background: #16a34a;
+  color: white;
+}
+
+.checkout-btn:hover {
+  background: #15803d;
+  transform: translateY(-3px);
+}
+
+.btn {
+  background: #4f46e5;
+  color: white;
+  margin-left: 10px;
+}
+
+.btn:hover {
+  background: #4338ca;
+  transform: translateY(-3px);
+}
+
+/* ===== Confetti ===== */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: red;
+  top: -10px;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+</style>
+
+
+<section class="checkout-wrapper">
+  <div class="success-card">
+
+    <!-- Dancing Doll -->
+    <div class="doll">💃</div>
+
+    <h2 class="success-title">Payment Successful!</h2>
+    <p class="subtitle">Thank you for your order 🎉</p>
+
+    <div class="order-info">
+      <p><strong>Order ID:</strong> #{{ order.id }}</p>
+      <p><strong>Total Paid:</strong> ₹{{ order.total_amount }}</p>
+      <p><strong>Payment Method:</strong> {{ order.payment_method }}</p>
+    </div>
+
+    <a href="{% url 'order_detail' order.id %}" class="checkout-btn">
+      View Order Details
+    </a>
+
+    <a href="{% url 'home' %}" class="btn">
+      Continue Shopping
+    </a>
+
+  </div>
+</section>
+
+
+<script>
+/* ===== Confetti Burst ===== */
+function createConfetti() {
+  const colors = ["#f43f5e", "#3b82f6", "#facc15", "#22c55e", "#a855f7"];
+  
+  for (let i = 0; i < 50; i++) {
+    const confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+    document.body.appendChild(confetti);
+
+    confetti.style.left = Math.random() * window.innerWidth + "px";
+    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    setTimeout(() => {
+      confetti.remove();
+    }, 5000);
+  }
+}
+
+window.onload = createConfetti;
+</script>
+
+{% endblock %}

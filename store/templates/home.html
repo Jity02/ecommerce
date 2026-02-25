@@ -3,8 +3,16 @@
 
 <section class="hero">
   <h1>Discover Amazing Products</h1>
-  <p>Electronics • Fashion • Groceries</p>
+
+  <div class="category-buttons">
+    <a href="{% url 'home' %}" class="btn">All</a>
+    <a href="?category=Electronics" class="btn">Electronics</a>
+    <a href="?category=Fashion" class="btn">Fashion</a>
+    <a href="?category=Groceries" class="btn">Groceries</a>
+  </div>
+
 </section>
+
 
 <section class="product-section">
   <div class="grid">

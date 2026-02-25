@@ -1,27 +1,289 @@
 {% extends 'base.html' %}
+{% load cart_tags %}
 {% block content %}
+<style>
+/* ===== Checkout Wrapper ===== */
+.checkout-wrapper {
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #f5f7fa, #e4ecf7);
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+}
 
+.checkout-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+/* ===== LEFT SIDE ===== */
+.checkout-left {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.checkout-left h2 {
+  margin-bottom: 5px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.subtitle {
+  color: #777;
+  margin-bottom: 30px;
+}
+
+/* ===== Form Styling ===== */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #4f46e5;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+}
+
+/* ===== Payment Section ===== */
+.payment-section {
+  margin-top: 30px;
+}
+
+.payment-section h3 {
+  margin-bottom: 15px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.payment-option:hover {
+  background-color: #f9f9ff;
+  border-color: #4f46e5;
+}
+
+.payment-option input {
+  margin-right: 10px;
+}
+
+/* ===== Button ===== */
+.checkout-btn {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #4f46e5;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.checkout-btn:hover {
+  background: #4338ca;
+  transform: translateY(-2px);
+}
+
+/* ===== RIGHT SIDE ===== */
+.checkout-right {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 30px;
+}
+
+.checkout-right h3 {
+  margin-bottom: 20px;
+}
+
+/* ===== Product Summary ===== */
+.checkout-product {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.checkout-product img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-right: 15px;
+}
+
+.checkout-product-info {
+  flex: 1;
+}
+
+.product-name {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.product-price {
+  font-weight: 600;
+  color: #333;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  margin-top: 15px;
+}
+
+.summary-row.total {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.secure-note {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #4f46e5;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .checkout-container {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-right {
+    position: relative;
+    top: 0;
+  }
+}
+</style>
 <section class="checkout-wrapper">
-  <div class="checkout-card">
+  <div class="checkout-container">
 
-    <h2>Secure Checkout</h2>
-    <p class="subtitle">Confirm your order</p>
+    <!-- LEFT SIDE (Billing Form) -->
+    <div class="checkout-left">
+      <h2>Checkout</h2>
+      <p class="subtitle">Enter your billing details</p>
 
-    <div class="order-summary">
-      <div class="row">
-        <span>Total Amount</span>
-        <span class="price">₹{{ total }}</span>
-      </div>
+      <form method="post">
+        {% csrf_token %}
+
+        <!-- Billing Details -->
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="full_name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" required>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="text" name="phone" required>
+        </div>
+
+        <div class="form-group">
+          <label>Shipping Address</label>
+          <textarea name="address" rows="3" required></textarea>
+        </div>
+
+        <!-- Payment Methods -->
+        <div class="payment-section">
+          <h3>Select Payment Method</h3>
+
+          <label class="payment-option">
+            <input type="radio" name="payment_method" value="upi" required>
+            UPI (Google Pay / PhonePe / Paytm)
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="payment_method" value="card">
+            Credit / Debit Card
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="payment_method" value="netbanking">
+            Net Banking
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="payment_method" value="cod">
+            Cash on Delivery
+          </label>
+        </div>
+
+        <button type="submit" class="checkout-btn">
+          Place Order
+        </button>
+
+      </form>
     </div>
 
-    <form method="post">
-      {% csrf_token %}
-      <button type="submit" class="checkout-btn">
-        Place Order
-      </button>
-    </form>
 
-    <p class="note">🔒 Safe & secure checkout</p>
+    <!-- RIGHT SIDE (Order Summary with Images) -->
+    <div class="checkout-right">
+      <h3>Order Summary</h3>
+
+      {% for product in products %}
+      <div class="checkout-product">
+
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+        <div class="checkout-product-info">
+          <p class="product-name">{{ product.name }}</p>
+          <small>Qty: {{ cart|get_item:product.id }}</small>
+        </div>
+
+        <span class="product-price">
+          ₹{{ product.price }}
+        </span>
+
+      </div>
+      {% endfor %}
+
+      <hr>
+
+      <div class="summary-row total">
+        <span>Total</span>
+        <span>₹{{ total }}</span>
+      </div>
+
+      <p class="secure-note">🔒 Safe & Secure Checkout</p>
+    </div>
 
   </div>
 </section>
